@@ -1,0 +1,49 @@
+<section class="subpage-shell" data-screen="mission-report">
+  <header class="panel subpage-header anim-panel-enter">
+    <div>
+      <h2 id="report-title">Mission Telemetry Debrief</h2>
+      <span id="report-subtitle" class="muted">Flight recording finalized.</span>
+    </div>
+    <span id="report-outcome-badge" class="badge badge-sage">MISSION ACCOMPLISHED</span>
+  </header>
+
+  <div class="panel subpage-content scrollable anim-panel-enter" style="display: flex; flex-direction: column; gap: 18px;">
+    <div id="report-summary-banner" class="panel-solid" style="padding: 16px;"></div>
+
+    <div class="mission-grid">
+      <div class="panel-solid" style="padding: 14px;">
+        <span class="tech-label">Max Altitude</span>
+        <div id="rep-max-alt" class="mono" style="font-size: 1.35rem; font-weight: 700;">0 km</div>
+      </div>
+      <div class="panel-solid" style="padding: 14px;">
+        <span class="tech-label">Peak Velocity</span>
+        <div id="rep-max-vel" class="mono" style="font-size: 1.35rem; font-weight: 700;">0 m/s</div>
+      </div>
+      <div class="panel-solid" style="padding: 14px;">
+        <span class="tech-label">Fuel Efficiency</span>
+        <div id="rep-fuel-eff" class="mono" style="font-size: 1.35rem; font-weight: 700;">0%</div>
+      </div>
+      <div class="panel-solid" style="padding: 14px;">
+        <span class="tech-label">Mission Score</span>
+        <div id="rep-score" class="mono" style="font-size: 1.35rem; font-weight: 700;">0</div>
+      </div>
+      <div class="panel-solid" style="padding: 14px;">
+        <span class="tech-label">Credits Awarded</span>
+        <div id="rep-credits" class="mono" style="font-size: 1.35rem; font-weight: 700;">+0 CR</div>
+      </div>
+      <div class="panel-solid" style="padding: 14px;">
+        <span class="tech-label">Flight Duration</span>
+        <div id="rep-duration" class="mono" style="font-size: 1.35rem; font-weight: 700;">0 s</div>
+      </div>
+    </div>
+
+    <div id="report-unlocks" class="panel-solid" style="padding: 14px;"></div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button id="btn-report-next" class="btn btn-primary">Next Mission</button>
+      <button id="btn-report-retry" class="btn">Return to Workshop</button>
+      <button data-route="upgrades" class="btn">Spend Credits in R&amp;D</button>
+      <button data-route="main-menu" class="btn btn-secondary">Main Menu</button>
+    </div>
+  </div>
+</section>

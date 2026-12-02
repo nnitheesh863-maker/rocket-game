@@ -1,0 +1,30 @@
+<section class="subpage-shell" data-screen="mission-selection">
+  <header class="panel subpage-header anim-panel-enter">
+    <div>
+      <h2>Mission Control Manifest</h2>
+      <span class="muted">Select an approved flight profile to review briefing and configure your rocket.</span>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button data-route="workshop" class="btn">Open Workshop</button>
+      <button data-route="main-menu" class="btn btn-secondary">Main Menu</button>
+    </div>
+  </header>
+
+  <div class="panel subpage-content scrollable anim-panel-enter" style="display: flex; flex-direction: column; gap: 20px;">
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+        <h3>Core Campaign (Levels 1–5)</h3>
+        <span id="campaign-progress-badge" class="badge badge-sage">0 / 5 Completed</span>
+      </div>
+      <div id="core-mission-grid" class="mission-grid"></div>
+    </div>
+
+    <div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+        <h3>Specialist Operations (Bonus Missions)</h3>
+        <span id="bonus-unlock-badge" class="badge badge-lavender">Unlocks after Level 5</span>
+      </div>
+      <div id="bonus-mission-grid" class="mission-grid"></div>
+    </div>
+  </div>
+</section>

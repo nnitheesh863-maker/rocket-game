@@ -1,0 +1,198 @@
+<section class="gameplay-shell" data-screen="gameplay">
+  <div class="hud-top-bar">
+    <div class="panel mission-objective-box interactive">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <span id="hud-mission-code" class="badge badge-lavender">L01</span>
+        <span id="hud-mission-status" class="badge badge-sage">PRE-LAUNCH</span>
+      </div>
+      <div id="hud-objective-text" style="font-size: 0.83rem; font-weight: 600;">Reach 5.0 km altitude</div>
+      <div class="progress-track">
+        <div id="hud-objective-progress" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div class="panel telemetry-strip">
+      <div class="telemetry-cell">
+        <span class="tech-label">ALT</span>
+        <span id="tel-alt" class="telemetry-value">0 m</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">VEL</span>
+        <span id="tel-vel" class="telemetry-value">0.0 m/s</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">ACC</span>
+        <span id="tel-acc" class="telemetry-value">0.0 m/s²</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">FUEL</span>
+        <span id="tel-fuel" class="telemetry-value">100%</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">TWR</span>
+        <span id="tel-twr" class="telemetry-value">0.00</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">TEMP</span>
+        <span id="tel-temp" class="telemetry-value">20 °C</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">THR</span>
+        <span id="tel-thr" class="telemetry-value">0%</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">MASS</span>
+        <span id="tel-mass" class="telemetry-value">0 t</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">Q</span>
+        <span id="tel-q" class="telemetry-value">0.0 kPa</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">STAGE</span>
+        <span id="tel-stage" class="telemetry-value">1 / 1</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">DIST</span>
+        <span id="tel-dist" class="telemetry-value">0.0 km</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="tech-label">MISSION</span>
+        <span id="tel-mission" class="telemetry-value">PAD</span>
+      </div>
+    </div>
+
+    <div class="panel interactive" style="padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
+      <div style="display: flex; gap: 6px;">
+        <button id="btn-hud-pause" class="btn" style="min-height: 34px; padding: 4px 10px; font-size: 0.78rem;">Pause (P)</button>
+        <button id="btn-hud-abort" class="btn btn-danger" style="min-height: 34px; padding: 4px 10px; font-size: 0.78rem;">Abort</button>
+      </div>
+      <div class="camera-pills" id="camera-mode-pills">
+        <button class="btn camera-pill active" data-cam="tracking">1 Track</button>
+        <button class="btn camera-pill" data-cam="closeup">2 Close</button>
+        <button class="btn camera-pill" data-cam="launchpad">Pad</button>
+        <button class="btn camera-pill" data-cam="cockpit">Cockpit</button>
+        <button class="btn camera-pill" data-cam="orbital">3 Orbit</button>
+        <button class="btn camera-pill" data-cam="surface">Surface</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-middle-area">
+    <aside class="panel hud-side-card hide-tablet">
+      <div class="gauge-row">
+        <div class="circular-gauge" aria-label="Throttle gauge">
+          <svg viewBox="0 0 68 68">
+            <circle class="track" cx="34" cy="34" r="28"></circle>
+            <circle id="gauge-throttle-arc" class="arc" cx="34" cy="34" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"></circle>
+          </svg>
+          <div class="gauge-center" id="gauge-throttle-txt">0%</div>
+        </div>
+        <div class="circular-gauge" aria-label="Engine temperature gauge">
+          <svg viewBox="0 0 68 68">
+            <circle class="track" cx="34" cy="34" r="28"></circle>
+            <circle id="gauge-temp-arc" class="arc" cx="34" cy="34" r="28" stroke-dasharray="175.9" stroke-dashoffset="175.9"></circle>
+          </svg>
+          <div class="gauge-center" id="gauge-temp-txt">20°</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between;">
+          <span class="tech-label">Stage Fuel</span>
+          <span id="hud-fuel-kg" class="mono" style="font-size: 0.76rem;">0 kg</span>
+        </div>
+        <div class="progress-track" style="margin-top: 4px;">
+          <div id="hud-fuel-bar" class="progress-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display: flex; justify-content: space-between;">
+          <span class="tech-label">Heat Shield / Integrity</span>
+          <span id="hud-integrity-txt" class="mono" style="font-size: 0.76rem;">100%</span>
+        </div>
+        <div class="progress-track" style="margin-top: 4px;">
+          <div id="hud-integrity-bar" class="progress-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div>
+        <span class="tech-label">Altitude Profile</span>
+        <canvas id="chart-altitude" class="mini-chart-canvas" width="220" height="54"></canvas>
+      </div>
+      <div>
+        <span class="tech-label">Velocity Profile</span>
+        <canvas id="chart-velocity" class="mini-chart-canvas" width="220" height="54"></canvas>
+      </div>
+    </aside>
+
+    <div id="countdown-banner" class="panel countdown-banner hidden">
+      <span class="tech-label" id="countdown-phase-label">LAUNCH SEQUENCE</span>
+      <div class="mono" id="countdown-timer">T-05</div>
+    </div>
+
+    <aside class="panel hud-side-card hide-tablet">
+      <span class="tech-label">Orbital &amp; Attitude Data</span>
+      <div class="spec-grid">
+        <div class="spec-tile">
+          <span class="tech-label">Pitch</span>
+          <div id="hud-pitch" class="mono">90.0°</div>
+        </div>
+        <div class="spec-tile">
+          <span class="tech-label">Heading</span>
+          <div id="hud-yaw" class="mono">0.0°</div>
+        </div>
+        <div class="spec-tile">
+          <span class="tech-label">Apoapsis</span>
+          <div id="hud-apoapsis" class="mono">0.0 km</div>
+        </div>
+        <div class="spec-tile">
+          <span class="tech-label">Periapsis</span>
+          <div id="hud-periapsis" class="mono">0.0 km</div>
+        </div>
+      </div>
+      <div id="hud-nav-note" class="panel-solid" style="padding: 8px; font-size: 0.8rem;">
+        Body: Earth · Atm: 101.3 kPa
+      </div>
+      <div id="hud-event-feed" style="display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem;"></div>
+    </aside>
+  </div>
+
+  <div class="hud-bottom-bar">
+    <div class="panel desktop-flight-bar interactive">
+      <button id="btn-ignite" class="btn btn-primary">Start Countdown / Ignite (Space)</button>
+      <button id="btn-stage" class="btn btn-secondary">Separate Stage (G)</button>
+      <button id="btn-parachute" class="btn">Deploy Parachute (C)</button>
+      <button id="btn-landing-legs" class="btn">Landing Legs (L)</button>
+      <button id="btn-shutdown" class="btn btn-danger">Cutoff (X)</button>
+      <div style="display: flex; align-items: center; gap: 8px; margin-left: 8px;">
+        <span class="tech-label">Throttle</span>
+        <input id="desktop-throttle-slider" type="range" min="0" max="100" value="0" aria-label="Throttle percentage" />
+      </div>
+      <span class="tech-label">WASD Pitch/Yaw · QE Roll · Shift/Ctrl Thr</span>
+    </div>
+
+    <div class="mobile-controls-layer">
+      <div id="mobile-joystick" class="joystick-zone" aria-label="Attitude control joystick">
+        <div id="mobile-joystick-knob" class="joystick-knob"></div>
+      </div>
+
+      <div class="touch-right-cluster">
+        <div class="panel throttle-rail-wrap">
+          <span class="tech-label">THR</span>
+          <input id="mobile-throttle-slider" class="throttle-slider-vertical" type="range" min="0" max="100" value="0" aria-label="Touch throttle slider" />
+        </div>
+
+        <div class="touch-action-grid">
+          <button id="m-btn-ignite" class="btn btn-primary touch-btn">IGNITE</button>
+          <button id="m-btn-stage" class="btn btn-secondary touch-btn">STAGE</button>
+          <button id="m-btn-chute" class="btn touch-btn">CHUTE</button>
+          <button id="m-btn-legs" class="btn touch-btn">LEGS</button>
+          <button id="m-btn-cam" class="btn touch-btn">CAM</button>
+          <button id="m-btn-cutoff" class="btn btn-danger touch-btn">CUTOFF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

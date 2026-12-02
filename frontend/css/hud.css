@@ -1,0 +1,105 @@
+.telemetry-strip {
+  padding: 10px 14px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.telemetry-cell .telemetry-value {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-side-card {
+  width: 248px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gauge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.circular-gauge {
+  width: 68px;
+  height: 68px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.circular-gauge svg {
+  width: 68px;
+  height: 68px;
+  transform: rotate(-90deg);
+}
+
+.circular-gauge circle.track {
+  fill: none;
+  stroke: var(--bg-panel-muted);
+  stroke-width: 6;
+}
+
+.circular-gauge circle.arc {
+  fill: none;
+  stroke: var(--status-sage);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 120ms linear, stroke 160ms ease;
+}
+
+.circular-gauge .gauge-center {
+  position: absolute;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mini-chart-canvas {
+  width: 100%;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-hairline);
+}
+
+.mission-objective-box {
+  padding: 10px 14px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.camera-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.camera-pill {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+}
+
+.camera-pill.active {
+  background: var(--surface-charcoal);
+  color: var(--bg-panel);
+}

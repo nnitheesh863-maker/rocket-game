@@ -1,0 +1,113 @@
+<section class="menu-shell" data-screen="main-menu">
+  <aside class="panel menu-left scrollable anim-panel-enter">
+    <div class="brand-mark">
+      <div class="brand-emblem">G0184</div>
+      <div>
+        <h1>Rocket Engineer</h1>
+        <span class="tech-label">Aerospace Division</span>
+      </div>
+    </div>
+
+    <p id="menu-welcome" class="muted">Welcome, Chief Flight Engineer. Prepare your launch vehicle for orbital operations.</p>
+
+    <div class="panel-solid" style="padding: 12px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <div>
+          <span class="tech-label">Engineer Profile</span>
+          <div id="menu-player-name" style="font-weight: 700;">Guest Engineer</div>
+        </div>
+        <span id="menu-auth-badge" class="badge badge-lavender">Guest Mode</span>
+      </div>
+
+      <div class="profile-grid">
+        <div class="mini-stat">
+          <span class="tech-label">Highest Alt</span>
+          <div id="menu-high-alt" class="mono">0.0 km</div>
+        </div>
+        <div class="mini-stat">
+          <span class="tech-label">Max Distance</span>
+          <div id="menu-high-dist" class="mono">0.0 km</div>
+        </div>
+        <div class="mini-stat">
+          <span class="tech-label">Rank</span>
+          <div id="menu-rank" class="mono">Cadet</div>
+        </div>
+        <div class="mini-stat">
+          <span class="tech-label">Success Rate</span>
+          <div id="menu-success-rate" class="mono">0%</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button id="btn-open-auth" class="btn btn-secondary" style="flex: 1;">Sign In / Sync</button>
+        <button id="btn-logout" class="btn hidden" style="flex: 1;">Sign Out</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="menu-center-clear">
+    <div class="panel orbit-status-pill">
+      <span class="pulse-status" id="socket-status-dot"></span>
+      <span id="socket-status-text" class="mono">SIMULATION READY</span>
+    </div>
+  </div>
+
+  <nav class="panel menu-right scrollable anim-panel-enter" aria-label="Main Navigation">
+    <span class="tech-label">Flight Operations</span>
+    <button id="btn-play-current" class="btn btn-primary menu-nav-btn">
+      <span>Launch Current Mission</span>
+      <span class="mono" id="btn-play-mission-code">L01</span>
+    </button>
+    <button data-route="mission-selection" class="btn menu-nav-btn">
+      <span>Mission Selection</span>
+      <span class="tech-label">5+5</span>
+    </button>
+    <button data-route="workshop" class="btn menu-nav-btn">
+      <span>Rocket Workshop</span>
+      <span class="tech-label">3D CAD</span>
+    </button>
+    <button data-route="upgrades" class="btn menu-nav-btn">
+      <span>Research &amp; Upgrades</span>
+      <span class="tech-label">R&amp;D</span>
+    </button>
+    <button id="btn-open-history" class="btn menu-nav-btn">
+      <span>Mission History</span>
+      <span class="tech-label">Logs</span>
+    </button>
+    <button id="btn-open-leaderboard" class="btn menu-nav-btn">
+      <span>Leaderboard</span>
+      <span class="tech-label">Global</span>
+    </button>
+    <button data-route="settings" class="btn menu-nav-btn">
+      <span>Settings</span>
+      <span class="tech-label">Sim</span>
+    </button>
+    <button id="btn-how-to-play" class="btn menu-nav-btn">
+      <span>How to Play</span>
+      <span class="tech-label">Manual</span>
+    </button>
+  </nav>
+
+  <footer class="panel menu-bottom anim-panel-enter">
+    <div class="stat-cell">
+      <span class="tech-label">Current Mission</span>
+      <span id="stat-current-mission" class="mono">L01: First Flight</span>
+    </div>
+    <div class="stat-cell">
+      <span class="tech-label">Player Level</span>
+      <span id="stat-player-level" class="mono">LVL 1</span>
+    </div>
+    <div class="stat-cell">
+      <span class="tech-label">Available Credits</span>
+      <span id="stat-credits" class="mono">1,500 CR</span>
+    </div>
+    <div class="stat-cell">
+      <span class="tech-label">Successful Launches</span>
+      <span id="stat-success-launches" class="mono">0</span>
+    </div>
+    <div class="stat-cell">
+      <span class="tech-label">Missions Completed</span>
+      <span id="stat-completed-missions" class="mono">0 / 5</span>
+    </div>
+  </footer>
+</section>

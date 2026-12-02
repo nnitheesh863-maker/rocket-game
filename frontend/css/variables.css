@@ -1,0 +1,58 @@
+:root {
+  /* Core Neutral Surfaces (65%) */
+  --bg-ivory: #F6F2E9;
+  --bg-panel: #FFFEFA;
+  --bg-panel-glass: rgba(255, 254, 250, 0.88);
+  --bg-panel-muted: #EFE9DC;
+
+  /* Secondary Surfaces & Text (20%) */
+  --text-graphite: #292B2A;
+  --surface-charcoal: #414440;
+  --surface-charcoal-soft: rgba(65, 68, 64, 0.08);
+  --text-muted: #5A5E58;
+
+  /* Primary Accents (10%) */
+  --accent-coral: #E77B67;
+  --accent-coral-hover: #DC6B56;
+  --accent-peach: #F0BDA8;
+  --accent-gold: #D6B56D;
+
+  /* Status Semantics (5%) */
+  --status-mint: #A8C7B5;
+  --status-sage: #718D79;
+  --status-lavender: #C5B6D8;
+  --status-orange: #E9A65C;
+  --status-red: #CE665C;
+
+  /* Borders & Elevation */
+  --border-hairline: rgba(41, 43, 42, 0.13);
+  --border-strong: rgba(41, 43, 42, 0.24);
+  --shadow-sm: 0 2px 8px rgba(41, 43, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(41, 43, 42, 0.10);
+  --shadow-lg: 0 20px 48px rgba(41, 43, 42, 0.14);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion Standards */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-ui: 220ms;
+  --dur-panel: 280ms;
+
+  /* Safe Areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

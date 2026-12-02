@@ -1,0 +1,78 @@
+<section class="subpage-shell" data-screen="settings">
+  <header class="panel subpage-header anim-panel-enter">
+    <div>
+      <h2>Simulator Configuration</h2>
+      <span class="muted">Graphics preset, audio levels, flight controls, and mobile performance tuning.</span>
+    </div>
+    <button data-route="main-menu" class="btn btn-secondary">Main Menu</button>
+  </header>
+
+  <div class="panel subpage-content scrollable anim-panel-enter" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+    <div class="panel-solid" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <h3>Graphics &amp; Performance</h3>
+      <label>
+        <span class="tech-label">Graphics Quality Preset</span>
+        <select id="set-quality" class="input-field" style="margin-top: 4px;">
+          <option value="low">Low (Mid-Range Mobile / Moto G34 5G)</option>
+          <option value="medium">Medium (Balanced)</option>
+          <option value="high">High (Desktop Full Shadows &amp; Scattering)</option>
+        </select>
+      </label>
+      <label>
+        <span class="tech-label">Render Resolution Scale</span>
+        <input id="set-res-scale" type="range" min="0.5" max="1.5" step="0.1" style="width: 100%;" />
+        <span id="set-res-scale-val" class="mono">1.0x</span>
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between;">
+        <span>Performance Mode (Caps DPR at 1.25, cuts particles)</span>
+        <input id="set-perf-mode" type="checkbox" />
+      </label>
+      <button id="btn-fullscreen" class="btn">Toggle Fullscreen</button>
+    </div>
+
+    <div class="panel-solid" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <h3>Audio Mixer</h3>
+      <label>
+        <span class="tech-label">Master Volume</span>
+        <input id="set-vol-master" type="range" min="0" max="1" step="0.05" style="width: 100%;" />
+      </label>
+      <label>
+        <span class="tech-label">Space Ambience / Music</span>
+        <input id="set-vol-music" type="range" min="0" max="1" step="0.05" style="width: 100%;" />
+      </label>
+      <label>
+        <span class="tech-label">Engine &amp; Telemetry SFX</span>
+        <input id="set-vol-sfx" type="range" min="0" max="1" step="0.05" style="width: 100%;" />
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between;">
+        <span>Mute All Audio</span>
+        <input id="set-mute" type="checkbox" />
+      </label>
+    </div>
+
+    <div class="panel-solid" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <h3>Flight &amp; Camera Controls</h3>
+      <label>
+        <span class="tech-label">Camera Sensitivity</span>
+        <input id="set-cam-sens" type="range" min="0.3" max="2.0" step="0.1" style="width: 100%;" />
+      </label>
+      <label>
+        <span class="tech-label">Control Gimbal Sensitivity</span>
+        <input id="set-ctrl-sens" type="range" min="0.3" max="2.0" step="0.1" style="width: 100%;" />
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between;">
+        <span>Invert Camera Pitch</span>
+        <input id="set-invert-cam" type="checkbox" />
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between;">
+        <span>Enable Keyboard Controls</span>
+        <input id="set-kb-enabled" type="checkbox" />
+      </label>
+      <label style="display: flex; align-items: center; justify-content: space-between;">
+        <span>Force Touch HUD Controls</span>
+        <input id="set-mobile-controls" type="checkbox" />
+      </label>
+      <button id="btn-reset-save" class="btn btn-danger">Reset Local Guest Progress</button>
+    </div>
+  </div>
+</section>

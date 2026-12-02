@@ -1,0 +1,100 @@
+<section class="workshop-shell" data-screen="workshop">
+  <header class="panel workshop-topbar anim-panel-enter">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <button data-route="main-menu" class="btn">Menu</button>
+      <div>
+        <h2>Vehicle Assembly Workshop</h2>
+        <span id="workshop-mission-label" class="tech-label">Target: Level 1 - First Flight</span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <span id="workshop-credits" class="badge badge-gold">1,500 CR</span>
+      <input id="rocket-name-input" class="input-field" style="width: 180px; min-height: 38px;" value="Ares-I Prototype" aria-label="Rocket configuration name" />
+      <button id="btn-save-rocket" class="btn">Save Design</button>
+      <button id="btn-load-preset" class="btn">Presets</button>
+    </div>
+  </header>
+
+  <aside class="panel workshop-catalog anim-panel-enter">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <h3>Components</h3>
+      <span id="workshop-stage-count" class="badge">2 Stages</span>
+    </div>
+    <div id="component-category-tabs" class="category-tabs"></div>
+    <div id="component-list" class="component-list scrollable"></div>
+  </aside>
+
+  <div class="workshop-viewport-spacer">
+    <div class="panel" style="padding: 8px 14px; pointer-events: auto; display: flex; gap: 8px; align-items: center;">
+      <span class="tech-label">Drag to orbit · Scroll to zoom</span>
+      <button id="btn-workshop-reset-cam" class="btn" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem;">Reset View</button>
+      <button id="btn-workshop-explode" class="btn" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem;">Explode View</button>
+    </div>
+  </div>
+
+  <aside class="panel workshop-inspector scrollable anim-panel-enter">
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <h3>Engineering Analysis</h3>
+      <span id="engineering-status-badge" class="badge badge-sage">Flight Ready</span>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-tile">
+        <span class="tech-label">Total Mass</span>
+        <div id="spec-total-mass" class="spec-value">0 kg</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Fuel Mass</span>
+        <div id="spec-fuel-mass" class="spec-value">0 kg</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Sea-Level Thrust</span>
+        <div id="spec-thrust" class="spec-value">0 kN</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Launch TWR</span>
+        <div id="spec-twr" class="spec-value">0.00</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Max Accel</span>
+        <div id="spec-max-accel" class="spec-value">0.0 m/s²</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Est. Delta-V</span>
+        <div id="spec-deltav" class="spec-value">0 m/s</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Stability</span>
+        <div id="spec-stability" class="spec-value">100%</div>
+      </div>
+      <div class="spec-tile">
+        <span class="tech-label">Vehicle Cost</span>
+        <div id="spec-cost" class="spec-value">0 CR</div>
+      </div>
+    </div>
+
+    <div>
+      <span class="tech-label">Mission Capability</span>
+      <div id="spec-capability" class="panel-solid" style="padding: 10px; margin-top: 4px; font-size: 0.86rem;"></div>
+    </div>
+
+    <div>
+      <span class="tech-label">Selected Component Actions</span>
+      <div id="selected-component-detail" class="panel-solid" style="padding: 10px; margin-top: 4px; font-size: 0.84rem;"></div>
+    </div>
+
+    <div>
+      <span class="tech-label">Pre-Flight Engineering Check</span>
+      <div id="engineering-warnings" class="warning-list" style="margin-top: 6px;"></div>
+    </div>
+  </aside>
+
+  <footer class="panel workshop-footer anim-panel-enter">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button data-route="mission-selection" class="btn">Change Mission</button>
+      <button data-route="upgrades" class="btn">Upgrades</button>
+      <button id="btn-auto-fit" class="btn">Auto-Configure for Mission</button>
+    </div>
+    <button id="btn-proceed-launch" class="btn btn-primary">Rollout to Launchpad</button>
+  </footer>
+</section>

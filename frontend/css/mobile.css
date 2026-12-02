@@ -1,0 +1,115 @@
+@media (max-width: 1024px) {
+  .menu-shell {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    overflow-y: auto;
+  }
+  .menu-left { grid-column: 1; grid-row: 1 / 3; }
+  .menu-center-clear { display: none; }
+  .menu-right { grid-column: 2; grid-row: 1 / 3; }
+
+  .workshop-shell {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  .workshop-viewport-spacer { display: none; }
+  .workshop-catalog { grid-column: 1; grid-row: 2; }
+  .workshop-inspector { grid-column: 2; grid-row: 2; }
+
+  .telemetry-strip {
+    grid-template-columns: repeat(4, minmax(70px, 1fr));
+  }
+  .hud-side-card.hide-tablet {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-shell {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    gap: 12px;
+  }
+  .menu-left,
+  .menu-right,
+  .menu-bottom {
+    max-height: none;
+  }
+  .menu-bottom {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .workshop-shell {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .workshop-catalog,
+  .workshop-inspector {
+    min-height: 260px;
+    flex: none;
+  }
+  .workshop-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .telemetry-strip {
+    grid-template-columns: repeat(3, minmax(64px, 1fr));
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .telemetry-cell .telemetry-value {
+    font-size: 0.85rem;
+  }
+
+  .hud-side-card {
+    display: none;
+  }
+  .desktop-flight-bar {
+    display: none;
+  }
+  .mobile-controls-layer {
+    display: flex;
+  }
+}
+
+@media (pointer: coarse) {
+  .mobile-controls-layer {
+    display: flex;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .gameplay-shell {
+    padding: 6px calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left));
+  }
+  .telemetry-strip {
+    grid-template-columns: repeat(6, minmax(58px, 1fr));
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .telemetry-cell .tech-label {
+    font-size: 0.62rem;
+  }
+  .telemetry-cell .telemetry-value {
+    font-size: 0.82rem;
+  }
+  .mission-objective-box {
+    max-width: 210px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .joystick-zone {
+    width: 112px;
+    height: 112px;
+  }
+  .joystick-knob {
+    width: 44px;
+    height: 44px;
+  }
+  .throttle-slider-vertical {
+    height: 98px;
+  }
+}
