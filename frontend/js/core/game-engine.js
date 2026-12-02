@@ -110,8 +110,9 @@ export class GameEngine {
     this.mousePicker.setTarget(false, null);
 
     this.rocketModel.rebuild(gameState.rocketConfig);
-    this.rocketModel.root.position.set(-4.5, 1.5, 0);
-    this.rocketModel.root.rotation.set(0.08, 0, -0.14);
+    const isNarrow = typeof window !== 'undefined' && window.innerWidth < 760;
+    this.rocketModel.root.position.set(isNarrow ? 0 : -4.5, isNarrow ? 0.5 : 1.5, 0);
+    this.rocketModel.root.rotation.set(0.08, 0, isNarrow ? -0.06 : -0.14);
   }
 
   enterWorkshop() {

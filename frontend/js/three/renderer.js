@@ -21,6 +21,7 @@ export class RendererManager {
     this.applySettings({ quality: 'medium', resolutionScale: 1.0, performanceMode: false });
     this.handleResize = this.resize.bind(this);
     window.addEventListener('resize', this.handleResize);
+    window.addEventListener('orientationchange', () => setTimeout(this.handleResize, 120));
     this.resize();
   }
 

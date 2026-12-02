@@ -30,6 +30,7 @@ import {
 
 const router = Router();
 
+router.get('/', getHealth);
 router.get('/health', getHealth);
 
 router.post('/auth/register', authLimiter, validate(registerSchema), register);

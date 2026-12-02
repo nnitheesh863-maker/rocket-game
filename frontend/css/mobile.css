@@ -10,14 +10,20 @@
 
   .workshop-shell {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 240px 1fr auto;
   }
-  .workshop-viewport-spacer { display: none; }
-  .workshop-catalog { grid-column: 1; grid-row: 2; }
-  .workshop-inspector { grid-column: 2; grid-row: 2; }
+  .workshop-viewport-spacer {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 240px;
+  }
+  .workshop-catalog { grid-column: 1; grid-row: 3; }
+  .workshop-inspector { grid-column: 2; grid-row: 3; }
+  .workshop-footer { grid-row: 4; }
 
   .telemetry-strip {
-    grid-template-columns: repeat(4, minmax(70px, 1fr));
+    grid-template-columns: repeat(4, minmax(64px, 1fr));
   }
   .hud-side-card.hide-tablet {
     display: none;
@@ -29,7 +35,15 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
-    gap: 12px;
+    gap: 10px;
+  }
+  .menu-center-clear {
+    display: flex;
+    order: -1;
+    min-height: 210px;
+    justify-content: flex-start;
+    padding-top: 4px;
+    flex-shrink: 0;
   }
   .menu-left,
   .menu-right,
@@ -44,10 +58,17 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    gap: 10px;
+  }
+  .workshop-viewport-spacer {
+    display: flex;
+    min-height: 235px;
+    flex-shrink: 0;
+    justify-content: flex-end;
   }
   .workshop-catalog,
   .workshop-inspector {
-    min-height: 260px;
+    min-height: 250px;
     flex: none;
   }
   .workshop-footer {
@@ -55,13 +76,44 @@
     align-items: stretch;
   }
 
-  .telemetry-strip {
-    grid-template-columns: repeat(3, minmax(64px, 1fr));
-    padding: 8px 10px;
+  /* Compact single-column top HUD stack so the 3D rocket & launchpad remain visible in center */
+  .hud-top-bar {
+    grid-template-columns: 1fr;
     gap: 6px;
   }
+  .mission-objective-box {
+    max-width: none;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .telemetry-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 6px 8px;
+    gap: 4px 6px;
+  }
+  .telemetry-cell .tech-label {
+    font-size: 0.6rem;
+  }
   .telemetry-cell .telemetry-value {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
+  }
+  .camera-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .camera-pill {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .hud-actions-panel {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 5px 8px !important;
+    gap: 8px !important;
   }
 
   .hud-side-card {
@@ -73,43 +125,88 @@
   .mobile-controls-layer {
     display: flex;
   }
-}
-
-@media (pointer: coarse) {
-  .mobile-controls-layer {
-    display: flex;
-  }
-}
-
-@media (max-height: 500px) and (orientation: landscape) {
-  .gameplay-shell {
-    padding: 6px calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left));
-  }
-  .telemetry-strip {
-    grid-template-columns: repeat(6, minmax(58px, 1fr));
-    padding: 6px 10px;
-    gap: 6px;
-  }
-  .telemetry-cell .tech-label {
-    font-size: 0.62rem;
-  }
-  .telemetry-cell .telemetry-value {
-    font-size: 0.82rem;
-  }
-  .mission-objective-box {
-    max-width: 210px;
-    padding: 6px 10px;
-    font-size: 0.78rem;
-  }
   .joystick-zone {
     width: 112px;
     height: 112px;
+    flex-shrink: 0;
   }
   .joystick-knob {
     width: 44px;
     height: 44px;
   }
+  .touch-right-cluster {
+    gap: 8px;
+  }
+  .throttle-rail-wrap {
+    padding: 6px 8px;
+  }
   .throttle-slider-vertical {
-    height: 98px;
+    height: 96px;
+    width: 30px;
+  }
+  .touch-action-grid {
+    grid-template-columns: repeat(2, minmax(54px, 1fr));
+    gap: 5px;
+  }
+  .touch-btn {
+    min-width: 54px;
+    min-height: 42px;
+    padding: 5px 6px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .desktop-flight-bar {
+    display: none;
+  }
+  .mobile-controls-layer {
+    display: flex;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .gameplay-shell {
+    padding: 6px calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left));
+  }
+  .hud-top-bar {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  .telemetry-strip {
+    grid-template-columns: repeat(6, minmax(50px, 1fr));
+    padding: 5px 8px;
+    gap: 4px 6px;
+  }
+  .telemetry-cell .tech-label {
+    font-size: 0.6rem;
+  }
+  .telemetry-cell .telemetry-value {
+    font-size: 0.76rem;
+  }
+  .mission-objective-box {
+    max-width: 185px;
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+  .hud-side-card {
+    display: none;
+  }
+  .desktop-flight-bar {
+    display: none;
+  }
+  .mobile-controls-layer {
+    display: flex;
+  }
+  .joystick-zone {
+    width: 108px;
+    height: 108px;
+  }
+  .joystick-knob {
+    width: 42px;
+    height: 42px;
+  }
+  .throttle-slider-vertical {
+    height: 92px;
   }
 }

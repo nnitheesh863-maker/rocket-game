@@ -16,6 +16,7 @@ const MIME = {
   '.wasm': 'application/wasm',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
   '.glb': 'model/gltf-binary',
   '.gltf': 'model/gltf+json'
 };
@@ -76,7 +77,16 @@ const server = http.createServer(async (req, res) => {
     const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
     let filePath = join(root, rel);
     if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
-      filePath = join(root, 'index.html');
+      const publicPath = join(root, 'public', rel);
+      if (existsSync(publicPath) && !statSync(publicPath).isDirectory()) {
+        filePath = publicPath;
+      } else if (!extname(rel)) {
+        filePath = join(root, 'index.html');
+      } else {
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end(`Not Found: ${urlPath}`);
+        return;
+      }
     }
 
     const ext = extname(filePath);
