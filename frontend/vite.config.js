@@ -30,6 +30,14 @@ export default defineConfig({
   root: '.',
   publicDir: 'public',
   envPrefix: ['VITE_', 'API_', 'SOCKET_'],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true
+      }
+    }
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

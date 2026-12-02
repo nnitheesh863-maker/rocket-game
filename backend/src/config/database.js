@@ -2,18 +2,33 @@ import mongoose from 'mongoose';
 import { env } from './environment.js';
 
 let connected = false;
+let connectPromise = null;
 
 export async function connectDatabase(uri = env.mongoUri) {
   if (connected && mongoose.connection.readyState === 1) {
     return mongoose.connection;
   }
-  await mongoose.connect(uri, {
+  if (connectPromise) {
+    return connectPromise;
+  }
+  connectPromise = mongoose.connect(uri, {
     maxPoolSize: 15,
-    minPoolSize: 2,
+    minPoolSize: 1,
     serverSelectionTimeoutMS: 5000
+  }).then((conn) => {
+    connected = true;
+    connectPromise = null;
+    return conn;
+  }).catch((err) => {
+    connectPromise = null;
+    throw err;
   });
-  connected = true;
-  return mongoose.connection;
+  return connectPromise;
+}
+
+export async function ensureDatabaseConnected() {
+  if (mongoose.connection.readyState === 1) return mongoose.connection;
+  return connectDatabase(env.mongoUri);
 }
 
 export async function disconnectDatabase() {
@@ -21,6 +36,7 @@ export async function disconnectDatabase() {
     await mongoose.disconnect();
   }
   connected = false;
+  connectPromise = null;
 }
 
 export function isDatabaseConnected() {

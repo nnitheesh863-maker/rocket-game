@@ -5,6 +5,7 @@ import { build } from 'esbuild';
 
 const root = resolve(import.meta.dirname, '..');
 const port = Number(process.env.PORT) || 5173;
+const backendOrigin = process.env.DEV_BACKEND_URL || 'http://127.0.0.1:5000';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -19,11 +20,9 @@ const MIME = {
   '.gltf': 'model/gltf+json'
 };
 
-let bundleCache = null;
-
 async function getAppBundle() {
-  const apiBase = process.env.VITE_API_BASE_URL || process.env.API_BASE_URL || 'http://localhost:5000';
-  const socketUrl = process.env.VITE_SOCKET_URL || process.env.SOCKET_URL || apiBase;
+  const apiBase = process.env.VITE_API_BASE_URL || process.env.API_BASE_URL || '';
+  const socketUrl = process.env.VITE_SOCKET_URL || process.env.SOCKET_URL || '';
   const result = await build({
     entryPoints: [join(root, 'js/app.js')],
     bundle: true,
@@ -39,13 +38,34 @@ async function getAppBundle() {
       'import.meta.env.SOCKET_URL': JSON.stringify(socketUrl)
     }
   });
-  bundleCache = result.outputFiles[0].contents;
-  return bundleCache;
+  return result.outputFiles[0].contents;
+}
+
+function proxyToBackend(req, res) {
+  const target = new URL(req.url, backendOrigin);
+  const proxyReq = http.request(
+    target,
+    { method: req.method, headers: req.headers },
+    (proxyRes) => {
+      res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+      proxyRes.pipe(res);
+    }
+  );
+  proxyReq.on('error', () => {
+    res.writeHead(502, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ status: 'error', message: 'Local backend unreachable' }));
+  });
+  req.pipe(proxyReq);
 }
 
 const server = http.createServer(async (req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
   try {
+    if (urlPath.startsWith('/api/')) {
+      proxyToBackend(req, res);
+      return;
+    }
+
     if (urlPath === '/js/app.js') {
       const js = await getAppBundle();
       res.writeHead(200, { 'Content-Type': MIME['.js'] });

@@ -1,7 +1,14 @@
 import { io } from 'socket.io-client';
 import { events } from '../core/event-manager.js';
 
-const SOCKET_URL = (import.meta.env?.VITE_SOCKET_URL || import.meta.env?.SOCKET_URL || 'http://localhost:5000').replace(/\/$/, '');
+function resolveSocketUrl() {
+  const configured = (import.meta.env?.VITE_SOCKET_URL || import.meta.env?.SOCKET_URL || '').replace(/\/$/, '');
+  if (configured) return configured;
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    return 'http://localhost:5000';
+  }
+  return '';
+}
 
 class SocketClient {
   constructor() {
@@ -10,8 +17,15 @@ class SocketClient {
 
   connect(token = null) {
     this.disconnect();
+    const socketUrl = resolveSocketUrl();
+    if (!socketUrl) {
+      // Vercel serverless functions do not host persistent Socket.IO WebSockets; run in REST + local mode
+      events.emit('socket:status', { connected: false });
+      return;
+    }
+
     try {
-      this.socket = io(SOCKET_URL, {
+      this.socket = io(socketUrl, {
         auth: token ? { token } : {},
         transports: ['websocket', 'polling'],
         reconnectionAttempts: 3,

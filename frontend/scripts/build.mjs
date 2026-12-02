@@ -8,8 +8,8 @@ const dist = join(root, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(join(dist, 'js'), { recursive: true });
 
-const apiBase = process.env.VITE_API_BASE_URL || process.env.API_BASE_URL || 'http://localhost:5000';
-const socketUrl = process.env.VITE_SOCKET_URL || process.env.SOCKET_URL || apiBase;
+const apiBase = process.env.VITE_API_BASE_URL || process.env.API_BASE_URL || '';
+const socketUrl = process.env.VITE_SOCKET_URL || process.env.SOCKET_URL || '';
 
 await build({
   entryPoints: [join(root, 'js/app.js')],

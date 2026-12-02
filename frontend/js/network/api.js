@@ -1,4 +1,6 @@
-const API_BASE = (import.meta.env?.VITE_API_BASE_URL || import.meta.env?.API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '');
+// Empty string = same-origin `/api/...` (routed by Vercel Services or local dev proxy).
+// Override with VITE_API_BASE_URL / API_BASE_URL only if hosting backend on a separate origin.
+const API_BASE = (import.meta.env?.VITE_API_BASE_URL || import.meta.env?.API_BASE_URL || '').replace(/\/$/, '');
 
 class ApiClient {
   async request(path, { method = 'GET', body = null, token = null } = {}) {
