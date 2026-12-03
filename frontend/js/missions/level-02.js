@@ -1,5 +1,8 @@
 export function createLevel02Handler() {
   let maxQWarned = false;
+  let separatedCallout = false;
+  let thermalWarned = false;
+
   return {
     id: 2,
     evaluate(telemetry, context) {
@@ -10,6 +13,17 @@ export function createLevel02Handler() {
       if (telemetry.dynamicPressurePa > 42000 && !maxQWarned) {
         maxQWarned = true;
         context.notify('Approaching Max-Q! Reduce throttle to prevent structural stress.', 'warn');
+        context.comms?.('Max-Q peak pressure! Ease back throttle to protect the fairings.');
+      }
+
+      if (telemetry.engineTempRatio > 0.84 && !thermalWarned) {
+        thermalWarned = true;
+        context.comms?.('Nozzle temperature climbing — throttle back 15% if approaching redline.');
+      }
+
+      if (telemetry.hasSeparated && !separatedCallout) {
+        separatedCallout = true;
+        context.comms?.('Clean stage separation confirmed! Upper-stage engine burning nominal.');
       }
 
       const altProg = Math.min(80, (telemetry.altitude / 50000) * 80);

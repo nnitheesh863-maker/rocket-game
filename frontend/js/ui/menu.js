@@ -13,6 +13,7 @@ import { audioManager } from '../systems/audio-manager.js';
 import { api } from '../network/api.js';
 import { loginEngineer, registerEngineer, logoutEngineer } from '../network/auth.js';
 import { notifications } from './notifications.js';
+import { CREW_ROSTER, getCrewMember } from '../systems/crew-roster.js';
 
 function getRankName(completedCount) {
   if (completedCount >= 5) return 'Expert Engineer';
@@ -93,6 +94,33 @@ export function mountMainMenu(rootEl, router) {
   rootEl.querySelector('#btn-open-history')?.addEventListener('click', () => openHistoryModal());
   rootEl.querySelector('#btn-open-leaderboard')?.addEventListener('click', () => openLeaderboardModal());
   rootEl.querySelector('#btn-how-to-play')?.addEventListener('click', () => openHowToPlayModal());
+
+  const renderCrewCard = () => {
+    const active = getCrewMember(gameState.progress.selectedCrewId);
+    const box = rootEl.querySelector('#crew-portrait-box');
+    const pills = rootEl.querySelector('#crew-selector-pills');
+    if (!box || !pills) return;
+
+    box.innerHTML = active.portraitSvg;
+    rootEl.querySelector('#crew-name').textContent = active.name;
+    rootEl.querySelector('#crew-role').textContent = active.role;
+    rootEl.querySelector('#crew-perk-badge').textContent = active.perkLabel;
+
+    pills.innerHTML = CREW_ROSTER.map((c) => `
+      <button class="btn crew-pick-btn ${c.id === active.id ? 'btn-secondary' : ''}" data-crew="${c.id}" style="min-height:32px;padding:3px 6px;font-size:0.72rem;">
+        ${c.name.split(' ').slice(-1)[0]}
+      </button>
+    `).join('');
+
+    pills.querySelectorAll('.crew-pick-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gameState.updateProgress({ selectedCrewId: btn.dataset.crew });
+        renderCrewCard();
+        notifications.show(`${getCrewMember(btn.dataset.crew).name} assigned as Flight Lead`, 'info', 2000);
+      });
+    });
+  };
+  renderCrewCard();
 }
 
 function openAuthModal(menuRoot, router) {

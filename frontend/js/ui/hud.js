@@ -1,11 +1,23 @@
 import { TelemetryCharts } from './telemetry.js';
+import { getCrewMember } from '../systems/crew-roster.js';
 
 export class FlightHUD {
-  constructor(rootEl) {
+  constructor(rootEl, crewId = 'vance') {
     this.root = rootEl;
     this.q = (id) => this.root.querySelector(`#${id}`);
     this.charts = new TelemetryCharts(this.q('chart-altitude'), this.q('chart-velocity'));
     this.feedItems = [];
+    this.crew = getCrewMember(crewId);
+    this.showComms(this.crew.quote);
+  }
+
+  showComms(message) {
+    const av = this.q('hud-comms-avatar');
+    const nm = this.q('hud-comms-name');
+    const msg = this.q('hud-comms-msg');
+    if (av && !av.innerHTML) av.innerHTML = this.crew.portraitSvg;
+    if (nm) nm.textContent = this.crew.name;
+    if (msg) msg.textContent = message;
   }
 
   pushFeed(text) {

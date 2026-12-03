@@ -16,6 +16,8 @@ export class RocketModel {
     this.landingLegPivots = [];
     this.parachuteGroup = null;
     this.reentryPlasma = null;
+    this.machCone = null;
+    this.navStrobe = null;
     this.partMap = new Map();
     this.exploded = false;
     this.explodeTargets = new Map();
@@ -445,6 +447,28 @@ export class RocketModel {
     this.reentryPlasma.position.y = cursorY + 1.2;
     stage2.add(this.reentryPlasma);
 
+    // Transonic Prandtl-Glauert Mach condensation vapor cone
+    const machGeo = new THREE.ConeGeometry(2.8, 3.6, 24, 1, true);
+    const machMat = new THREE.MeshBasicMaterial({
+      color: 0xfffdfa,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    this.machCone = new THREE.Mesh(machGeo, machMat);
+    this.machCone.position.y = cursorY - 2.4;
+    this.machCone.visible = false;
+    stage2.add(this.machCone);
+
+    // Upper-stage navigation strobe beacon
+    this.navStrobe = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xe77b67 })
+    );
+    this.navStrobe.position.set(0.95, cursorY - 0.8, 0);
+    stage2.add(this.navStrobe);
+
     this.root.add(stage2);
     this.stageGroups.push(stage2);
     this.totalHeight = cursorY + 2.3;
@@ -519,7 +543,7 @@ export class RocketModel {
     });
   }
 
-  updateEffects({ throttle, engineIgnited, currentStage = 1, altitude = 0, shieldTempC = 20, pitchInput, yawInput, legsDeployed, parachuteDeployed, dt }) {
+  updateEffects({ throttle, engineIgnited, currentStage = 1, altitude = 0, speed = 0, bodyId = 'earth', shieldTempC = 20, pitchInput, yawInput, legsDeployed, parachuteDeployed, dt }) {
     const now = performance.now() * 0.001;
     const activeStageIdx = currentStage - 1;
     const glowOpacity = engineIgnited ? Math.min(0.95, 0.2 + throttle * 0.75) : 0;
@@ -567,6 +591,22 @@ export class RocketModel {
       const heatAlpha = Math.max(0, Math.min(0.75, (shieldTempC - 220) / 1400));
       this.reentryPlasma.material.opacity = heatAlpha * (0.85 + Math.sin(now * 24) * 0.15);
       this.reentryPlasma.visible = heatAlpha > 0.02;
+    }
+
+    if (this.machCone) {
+      const inTransonic = bodyId === 'earth' && altitude < 22000 && speed >= 305 && speed <= 460;
+      this.machCone.visible = inTransonic;
+      if (inTransonic) {
+        const bell = 1 - Math.abs(speed - 365) / 95;
+        this.machCone.material.opacity = Math.max(0, Math.min(0.46, bell * 0.46));
+        const s = 0.92 + Math.sin(now * 35) * 0.08;
+        this.machCone.scale.set(s, 1, s);
+      }
+    }
+
+    if (this.navStrobe) {
+      const blink = Math.sin(now * 6) > 0.45;
+      this.navStrobe.visible = blink;
     }
 
     for (let i = this.detachedStages.length - 1; i >= 0; i--) {

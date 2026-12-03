@@ -155,6 +155,13 @@
       <div id="hud-nav-note" class="panel-solid" style="padding: 8px; font-size: 0.8rem;">
         Body: Earth · Atm: 101.3 kPa
       </div>
+      <div id="hud-comms-card" class="panel-solid" style="padding: 8px; display: flex; align-items: center; gap: 8px;">
+        <div id="hud-comms-avatar" style="width:40px;height:40px;flex-shrink:0;border-radius:10px;overflow:hidden;"></div>
+        <div style="min-width:0;flex:1;">
+          <div id="hud-comms-name" class="tech-label" style="font-size:0.65rem;">Cmdr. Elena Vance</div>
+          <div id="hud-comms-msg" style="font-size:0.76rem;line-height:1.3;">Systems nominal on pad.</div>
+        </div>
+      </div>
       <div id="hud-event-feed" style="display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem;"></div>
     </aside>
   </div>
@@ -165,12 +172,14 @@
       <button id="btn-stage" class="btn btn-secondary">Separate Stage (G)</button>
       <button id="btn-parachute" class="btn">Deploy Parachute (C)</button>
       <button id="btn-landing-legs" class="btn">Landing Legs (L)</button>
+      <button id="btn-sas" class="btn btn-mint">SAS: ON (T)</button>
+      <button id="btn-warp" class="btn">Warp: 1x</button>
       <button id="btn-shutdown" class="btn btn-danger">Cutoff (X)</button>
       <div style="display: flex; align-items: center; gap: 8px; margin-left: 8px;">
         <span class="tech-label">Throttle</span>
         <input id="desktop-throttle-slider" type="range" min="0" max="100" value="0" aria-label="Throttle percentage" />
       </div>
-      <span class="tech-label">WASD Pitch/Yaw · QE Roll · Shift/Ctrl Thr</span>
+      <span class="tech-label">WASD Pitch/Yaw · QE Roll · Shift/Ctrl Thr · T SAS</span>
     </div>
 
     <div class="mobile-controls-layer">
@@ -189,7 +198,9 @@
           <button id="m-btn-stage" class="btn btn-secondary touch-btn">STAGE</button>
           <button id="m-btn-chute" class="btn touch-btn">CHUTE</button>
           <button id="m-btn-legs" class="btn touch-btn">LEGS</button>
+          <button id="m-btn-sas" class="btn btn-mint touch-btn">SAS ON</button>
           <button id="m-btn-cam" class="btn touch-btn">CAM</button>
+          <button id="m-btn-warp" class="btn touch-btn">1x</button>
           <button id="m-btn-cutoff" class="btn btn-danger touch-btn">CUTOFF</button>
         </div>
       </div>

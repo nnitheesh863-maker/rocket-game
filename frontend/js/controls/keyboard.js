@@ -25,6 +25,8 @@ export class KeyboardController {
         this.handlers.onParachute?.();
       } else if (code === 'KeyL') {
         this.handlers.onLandingLegs?.();
+      } else if (code === 'KeyT') {
+        this.handlers.onToggleSas?.();
       } else if (code === 'Digit1') {
         this.handlers.onCamera?.('tracking');
       } else if (code === 'Digit2') {

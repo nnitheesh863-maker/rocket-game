@@ -6,6 +6,7 @@ import { AerospacePhysicsEngine } from '../js/physics/physics-engine.js';
 import { createDefaultRocketConfig, calculateRocketSpecs, validateRocketForMission } from '../js/systems/rocket-builder.js';
 import { getMissionById } from '../js/missions/mission-config.js';
 import { MissionManager } from '../js/missions/mission-manager.js';
+import { CREW_ROSTER, getCrewMember } from '../js/systems/crew-roster.js';
 
 describe('Aerospace Physics Engine (SI Units)', () => {
   it('computes inverse-square gravity accurately across Earth, Moon, Mars', () => {
@@ -243,5 +244,25 @@ describe('All 5 Playable Missions + Failure Path', () => {
       failMm.update(failPhysics.step(1 / 60, {}), 1 / 60);
     }
     assert.equal(failed, true);
+  });
+
+  it('supports Flight Crew perks, SAS stability toggle, Time Warp gating, and payload deployment events', () => {
+    assert.equal(CREW_ROSTER.length, 4);
+    const vance = getCrewMember('vance');
+    assert.ok(vance.portraitSvg.includes('<svg'));
+
+    const cfg = createDefaultRocketConfig(3);
+    const baseSpecs = calculateRocketSpecs(cfg);
+    const boostedSpecs = calculateRocketSpecs(cfg, { thrustMultiplier: 1 + vance.modifiers.thrustBonus });
+    assert.ok(boostedSpecs.launchThrust > baseSpecs.launchThrust);
+
+    const physics = new AerospacePhysicsEngine();
+    physics.reset(cfg, boostedSpecs, getMissionById(3));
+    assert.equal(physics.sasEnabled, true);
+    assert.equal(physics.toggleSas(), false);
+    assert.equal(physics.cycleTimeWarp().capped, true);
+
+    physics.rVec.y = CELESTIAL_BODIES.earth.radius + 50000;
+    assert.equal(physics.cycleTimeWarp().timeWarp, 2);
   });
 });

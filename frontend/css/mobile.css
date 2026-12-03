@@ -145,14 +145,14 @@
     width: 30px;
   }
   .touch-action-grid {
-    grid-template-columns: repeat(2, minmax(54px, 1fr));
+    grid-template-columns: repeat(2, minmax(52px, 1fr));
     gap: 5px;
   }
   .touch-btn {
-    min-width: 54px;
-    min-height: 42px;
-    padding: 5px 6px;
-    font-size: 0.72rem;
+    min-width: 52px;
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 0.7rem;
   }
 }
 
@@ -208,5 +208,15 @@
   }
   .throttle-slider-vertical {
     height: 92px;
+  }
+  .touch-action-grid {
+    grid-template-columns: repeat(4, minmax(46px, 1fr));
+    gap: 5px;
+  }
+  .touch-btn {
+    min-width: 46px;
+    min-height: 38px;
+    padding: 4px;
+    font-size: 0.68rem;
   }
 }

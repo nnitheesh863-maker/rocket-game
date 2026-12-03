@@ -18,6 +18,8 @@ export class TouchControlsManager {
     rootEl.querySelector('#m-btn-stage')?.addEventListener('click', () => this.handlers.onStage?.());
     rootEl.querySelector('#m-btn-chute')?.addEventListener('click', () => this.handlers.onParachute?.());
     rootEl.querySelector('#m-btn-legs')?.addEventListener('click', () => this.handlers.onLandingLegs?.());
+    rootEl.querySelector('#m-btn-sas')?.addEventListener('click', () => this.handlers.onToggleSas?.());
+    rootEl.querySelector('#m-btn-warp')?.addEventListener('click', () => this.handlers.onCycleWarp?.());
     rootEl.querySelector('#m-btn-cutoff')?.addEventListener('click', () => this.handlers.onShutdown?.());
     rootEl.querySelector('#m-btn-cam')?.addEventListener('click', () => {
       this.camIndex = (this.camIndex + 1) % this.camCycle.length;

@@ -187,6 +187,7 @@ export function calculateRocketSpecs(config, upgradeModifiers = {}) {
 
   const maxTempK = (config.mainEngine?.maxTemp || 1200) * thermalMult;
   const heatShieldK = (config.heatShield?.thermalRating || 1100) * thermalMult;
+  const landingMultiplier = upgradeModifiers.landingMultiplier || 1;
 
   const dragCd = (config.noseCone?.dragCd || 0.28) + (config.stabilizers?.dragAdd || 0);
   const dragArea = config.rocketBody?.dragArea || 3.2;
@@ -210,6 +211,7 @@ export function calculateRocketSpecs(config, upgradeModifiers = {}) {
     stabilityScore,
     maxTempK: Math.round(maxTempK),
     heatShieldK: Math.round(heatShieldK),
+    landingMultiplier,
     dragCd,
     dragArea,
     totalCost,

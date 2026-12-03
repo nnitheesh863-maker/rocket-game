@@ -9,9 +9,55 @@ export class Launchpad {
     this.warningLights = [];
     this.swingArms = [];
     this.clamps = [];
+    this.crewFigures = [];
+    this.floodBeams = [];
     this.radarDish = null;
     this.trenchGlow = null;
     this._build();
+  }
+
+  _buildCrewFigure(suitColor = 0xf6f2e9, accentColor = 0xe77b67) {
+    const fig = new THREE.Group();
+    const suitMat = new THREE.MeshStandardMaterial({ color: suitColor, roughness: 0.55 });
+    const accentMat = new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.45 });
+    const visorMat = new THREE.MeshStandardMaterial({ color: 0xd6b56d, metalness: 0.85, roughness: 0.18 });
+
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.65, 0.28), suitMat);
+    torso.position.y = 1.05;
+    torso.castShadow = true;
+    fig.add(torso);
+
+    const vest = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.36, 0.3), accentMat);
+    vest.position.y = 1.08;
+    fig.add(vest);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), suitMat);
+    head.position.y = 1.56;
+    fig.add(head);
+
+    const visor = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), visorMat);
+    visor.position.set(0, 1.56, 0.11);
+    fig.add(visor);
+
+    for (const side of [-1, 1]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.68, 0.18), suitMat);
+      leg.position.set(side * 0.13, 0.34, 0);
+      fig.add(leg);
+    }
+
+    const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.54, 0.14), suitMat);
+    leftArm.position.set(-0.33, 1.08, 0);
+    fig.add(leftArm);
+
+    const rightArmPivot = new THREE.Group();
+    rightArmPivot.position.set(0.33, 1.3, 0);
+    const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.54, 0.14), accentMat);
+    rightArm.position.y = -0.22;
+    rightArmPivot.add(rightArm);
+    fig.add(rightArmPivot);
+
+    fig.userData.rightArmPivot = rightArmPivot;
+    return fig;
   }
 
   _build() {
@@ -28,6 +74,18 @@ export class Launchpad {
     ground.position.y = -1;
     ground.receiveShadow = true;
     this.group.add(ground);
+
+    // Distant coastal mountain range silhouette for launch depth
+    const ridgeMat = new THREE.MeshStandardMaterial({ color: 0x9aa296, roughness: 0.96 });
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2;
+      const dist = 205 + (i % 3) * 18;
+      const h = 14 + (i % 5) * 7;
+      const peak = new THREE.Mesh(new THREE.ConeGeometry(24 + (i % 4) * 5, h, 6), ridgeMat);
+      peak.position.set(Math.cos(a) * dist, h * 0.42, Math.sin(a) * dist);
+      peak.rotation.y = i * 0.6;
+      this.group.add(peak);
+    }
 
     const apron = new THREE.Mesh(new THREE.BoxGeometry(36, 1.2, 36), concreteMat);
     apron.position.y = 0.2;
@@ -54,7 +112,6 @@ export class Launchpad {
     deflector.position.set(0, 1.1, 0);
     this.group.add(deflector);
 
-    // Flame trench illuminated plane during ignition
     this.trenchGlow = new THREE.Mesh(
       new THREE.PlaneGeometry(8, 12),
       new THREE.MeshBasicMaterial({ color: 0xff8c42, transparent: true, opacity: 0, side: THREE.DoubleSide })
@@ -63,7 +120,6 @@ export class Launchpad {
     this.trenchGlow.position.set(0, 0.85, 0);
     this.group.add(this.trenchGlow);
 
-    // 4 animated hold-down clamps around the rocket skirt
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
       const pivot = new THREE.Group();
@@ -76,7 +132,6 @@ export class Launchpad {
       this.clamps.push(pivot);
     }
 
-    // Umbilical launch tower
     const towerGroup = new THREE.Group();
     towerGroup.position.set(-8.5, 0.8, 0);
     const colGeo = new THREE.CylinderGeometry(0.28, 0.34, 34, 8);
@@ -110,7 +165,7 @@ export class Launchpad {
     }
     this.group.add(towerGroup);
 
-    // Tracking radar bunker
+    // Tracking radar bunker + 3D Pad Ground Crew Technicians
     const bunker = new THREE.Mesh(new THREE.BoxGeometry(4.5, 2.2, 4.5), concreteMat);
     bunker.position.set(-19, 1.6, 13);
     this.group.add(bunker);
@@ -125,7 +180,41 @@ export class Launchpad {
     this.radarDish.add(dish);
     this.group.add(this.radarDish);
 
-    // Cryogenic storage spheres & fuel pipelines
+    const crewSpecs = [
+      { pos: [-14.2, 0.8, 11.2], rotY: 2.35, color: 0xe77b67 },
+      { pos: [12.8, 0.8, 12.2], rotY: -2.4, color: 0x718d79 }
+    ];
+    for (const spec of crewSpecs) {
+      const fig = this._buildCrewFigure(0xf6f2e9, spec.color);
+      fig.position.set(...spec.pos);
+      fig.rotation.y = spec.rotY;
+      fig.userData.homePos = new THREE.Vector3(...spec.pos);
+      this.group.add(fig);
+      this.crewFigures.push(fig);
+    }
+
+    // Floodlight towers + translucent volumetric spotlight cones
+    const beamMat = new THREE.MeshBasicMaterial({
+      color: 0xfff3d4,
+      transparent: true,
+      opacity: 0.085,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    for (const [fx, fz] of [[15, 14], [-15, -14]]) {
+      const mastPole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 12, 8), darkSteelMat);
+      mastPole.position.set(fx, 6, fz);
+      this.group.add(mastPole);
+
+      const beam = new THREE.Mesh(new THREE.ConeGeometry(4.6, 22, 16, 1, true), beamMat);
+      beam.position.set(fx * 0.55, 10.5, fz * 0.55);
+      beam.lookAt(0, 8, 0);
+      beam.rotateX(Math.PI / 2);
+      this.group.add(beam);
+      this.floodBeams.push(beam);
+    }
+
     for (let i = 0; i < 2; i++) {
       const tank = new THREE.Mesh(new THREE.SphereGeometry(2.6, 20, 16), lightSteelMat);
       tank.position.set(15, 3.6, -7 + i * 10);
@@ -178,6 +267,18 @@ export class Launchpad {
     for (const c of this.clamps) {
       c.rotation.z += (clampAngle - c.rotation.z) * 0.18;
     }
+
+    // Pad ground crew wave idle, then step back to bunker cover during launch
+    this.crewFigures.forEach((fig, idx) => {
+      const arm = fig.userData.rightArmPivot;
+      if (!retract) {
+        arm.rotation.z = 2.4 + Math.sin(timeSec * 4 + idx * 1.5) * 0.35;
+        fig.position.lerp(fig.userData.homePos, 0.1);
+      } else {
+        arm.rotation.z = THREE.MathUtils.lerp(arm.rotation.z, 0.2, 0.15);
+        fig.position.lerp(new THREE.Vector3(-18.5, 0.8, 12 + idx * 1.4), 0.08);
+      }
+    });
 
     if (this.radarDish) {
       this.radarDish.rotation.y = timeSec * 0.55;

@@ -1,5 +1,6 @@
 export function createLevel03Handler() {
   let gravityTurnPrompted = false;
+  let karmanCrossed = false;
   let orbitAchievedTimer = 0;
 
   return {
@@ -12,6 +13,12 @@ export function createLevel03Handler() {
       if (telemetry.altitude > 2500 && !gravityTurnPrompted) {
         gravityTurnPrompted = true;
         context.notify('Initiate gravity turn! Pitch downrange (S/D) to build horizontal velocity.', 'info');
+        context.comms?.('Begin gravity turn now — pitch gently toward the horizon.');
+      }
+
+      if (telemetry.altitude >= 100000 && !karmanCrossed) {
+        karmanCrossed = true;
+        context.comms?.('Karman Line crossed! Welcome to space — push horizontal speed past 7,400 m/s.');
       }
 
       const altScore = Math.min(45, (telemetry.altitude / 120000) * 45);
@@ -32,11 +39,13 @@ export function createLevel03Handler() {
       } else if (inTargetZone && telemetry.engineIgnited && telemetry.throttle > 0.02) {
         phaseText = 'Target LEO reached! Cut off engine (X) to deploy satellite';
       } else if (inTargetZone) {
-        phaseText = 'Engine cutoff confirmed — stabilizing satellite deployment...';
+        phaseText = 'Engine cutoff confirmed — deploying Comms Satellite...';
       }
 
       if (orbitAchievedTimer >= 1.5) {
         context.physics.payloadDeployed = true;
+        context.onEvent?.('satellite_deployed');
+        context.comms?.('Solar arrays unfolding — Comms Satellite is live in Low Earth Orbit!');
         return {
           status: 'completed',
           progress: 100,

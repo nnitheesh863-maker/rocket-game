@@ -5,6 +5,7 @@ const HISTORY_KEY = 'rocket_engineer_g0184_history_v1';
 
 export const DEFAULT_PROGRESS = {
   username: 'Guest Engineer',
+  selectedCrewId: 'vance',
   level: 1,
   unlockedMission: 1,
   completedMissions: [],

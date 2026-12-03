@@ -133,6 +133,17 @@ export class ParticleSystem {
     );
   }
 
+  emitRcsPuff(pos, dir) {
+    if (Math.random() > 0.55) return;
+    this.spawn(
+      pos,
+      { x: dir.x * 7 + (Math.random() - 0.5), y: dir.y * 7, z: dir.z * 7 + (Math.random() - 0.5) },
+      0xf6f2e9,
+      0.26,
+      0.9
+    );
+  }
+
   update(dt) {
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];

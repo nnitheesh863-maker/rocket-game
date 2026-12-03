@@ -40,6 +40,7 @@ export class AerospacePhysicsEngine {
     this.crashed = false;
     this.crashReason = '';
     this.timeWarp = 1;
+    this.sasEnabled = true;
 
     this.parachuteDeployed = false;
     this.legsDeployed = false;
@@ -73,6 +74,20 @@ export class AerospacePhysicsEngine {
 
   setThrottle(val) {
     this.throttle = Math.max(0, Math.min(1, val));
+  }
+
+  toggleSas() {
+    this.sasEnabled = !this.sasEnabled;
+    return this.sasEnabled;
+  }
+
+  cycleTimeWarp() {
+    if (this.getCurrentAltitude() < 35000) {
+      this.timeWarp = 1;
+      return { timeWarp: 1, capped: true };
+    }
+    this.timeWarp = this.timeWarp === 1 ? 2 : this.timeWarp === 2 ? 4 : 1;
+    return { timeWarp: this.timeWarp, capped: false };
   }
 
   separateStage() {
@@ -134,7 +149,9 @@ export class AerospacePhysicsEngine {
     const rollCmd = (controls.roll || 0) * authority;
 
     const stabFactor = (this.rocketSpecs?.stabilityScore || 70) / 100;
-    const damping = 0.90 + stabFactor * 0.04;
+    const baseDamping = 0.90 + stabFactor * 0.04;
+    const noSteering = Math.abs(pitchCmd) < 0.02 && Math.abs(yawCmd) < 0.02 && Math.abs(rollCmd) < 0.02;
+    const damping = this.sasEnabled && noSteering ? 0.72 : baseDamping;
     this.angularVel.pitch = (this.angularVel.pitch + pitchCmd * 1.15 * stepDt) * damping;
     this.angularVel.yaw = (this.angularVel.yaw + yawCmd * 1.15 * stepDt) * damping;
     this.angularVel.roll = (this.angularVel.roll + rollCmd * 1.4 * stepDt) * damping;
@@ -286,7 +303,7 @@ export class AerospacePhysicsEngine {
         horizontalSpeed: horizSpeed,
         tiltDeg,
         legsDeployed: this.legsDeployed,
-        maxLegLandingVel: this.rocketConfig?.landingLegs?.maxLandingVel || 4.5
+        maxLegLandingVel: (this.rocketConfig?.landingLegs?.maxLandingVel || 4.5) * (this.rocketSpecs?.landingMultiplier || 1)
       });
 
       // Clamp to surface
@@ -385,6 +402,9 @@ export class AerospacePhysicsEngine {
       maxQ: this.maxQ,
       lastLandingVelocity: this.lastLandingVelocity,
       transferPhase: this.transferPhase,
+      sasEnabled: this.sasEnabled,
+      timeWarp: this.timeWarp,
+      machNumber: this.bodyId === 'earth' && altitude < 85000 ? speed / 340.3 : 0,
       visualPos: new THREE.Vector3(visualX, visualY, visualZ),
       quaternion: this.quaternion
     };

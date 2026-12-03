@@ -1,5 +1,5 @@
 export function createLevel04Handler() {
-  let phase = 'earth_ascent'; // earth_ascent -> tli_burn -> lunar_capture
+  let phase = 'earth_ascent';
   let captureHold = 0;
 
   return {
@@ -13,6 +13,7 @@ export function createLevel04Handler() {
         if (telemetry.altitude >= 110000 && telemetry.horizontalSpeed >= 7300) {
           phase = 'tli_burn';
           context.notify('Earth parking orbit achieved! Burn prograde past 9,600 m/s for Translunar Injection.', 'info');
+          context.comms?.('Parking orbit confirmed. Ignite transfer burn past 9,600 m/s for Moon departure.');
         }
         return {
           status: 'active',
@@ -26,6 +27,7 @@ export function createLevel04Handler() {
           phase = 'lunar_capture';
           context.physics.transitionToBody('moon', 85000, 1780, -35);
           context.notify('Entered Lunar Sphere of Influence! Reduce speed below 1,680 m/s for Lunar Orbit Insertion.', 'info');
+          context.comms?.('Lunar gravity capture zone! Adjust velocity between 1,200 and 1,680 m/s and cut off.');
         }
         return {
           status: 'active',
@@ -34,7 +36,6 @@ export function createLevel04Handler() {
         };
       }
 
-      // Lunar Capture phase around Moon
       const inLunarOrbit = telemetry.orbital.isStableOrbit || (telemetry.altitude >= 15000 && telemetry.speed <= 1680 && telemetry.speed >= 1200);
       if (inLunarOrbit && (!telemetry.engineIgnited || telemetry.throttle <= 0.05)) {
         captureHold += dt;
@@ -49,6 +50,7 @@ export function createLevel04Handler() {
             reason: 'Lunar orbit achieved, but insufficient landing reserve fuel (< 8%) remained.'
           };
         }
+        context.comms?.('Lunar orbit locked! Reserve propellant verified for future surface ops.');
         return {
           status: 'completed',
           progress: 100,

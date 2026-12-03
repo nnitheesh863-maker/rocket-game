@@ -7,9 +7,11 @@ import { createLevel05Handler } from './level-05.js';
 import { createBonusMissionHandler } from './bonus-missions.js';
 
 export class MissionManager {
-  constructor({ physics, notify, onComplete, onFail }) {
+  constructor({ physics, notify, comms, onEvent, onComplete, onFail }) {
     this.physics = physics;
     this.notify = notify;
+    this.comms = comms || (() => {});
+    this.onEvent = onEvent || (() => {});
     this.onComplete = onComplete;
     this.onFail = onFail;
     this.activeMission = null;
@@ -39,7 +41,9 @@ export class MissionManager {
     if (!this.handler || this.finished) return null;
     const result = this.handler.evaluate(telemetry, {
       physics: this.physics,
-      notify: this.notify
+      notify: this.notify,
+      comms: this.comms,
+      onEvent: this.onEvent
     }, dt);
 
     if (result.status === 'completed') {

@@ -62,6 +62,7 @@ export class GameEngine {
       onStage: () => this.handleStageSeparation(),
       onParachute: () => this.handleParachute(),
       onLandingLegs: () => this.handleLandingLegs(),
+      onToggleSas: () => this.handleToggleSas(),
       onCamera: (cam) => this.setFlightCamera(cam)
     });
 
@@ -71,6 +72,8 @@ export class GameEngine {
       onStage: () => this.handleStageSeparation(),
       onParachute: () => this.handleParachute(),
       onLandingLegs: () => this.handleLandingLegs(),
+      onToggleSas: () => this.handleToggleSas(),
+      onCycleWarp: () => this.handleCycleWarp(),
       onCamera: (cam) => this.setFlightCamera(cam)
     });
 
@@ -151,7 +154,7 @@ export class GameEngine {
     this.rocketModel.root.position.set(0, 3.15, 0);
     this.rocketModel.root.quaternion.identity();
 
-    this.hud = new FlightHUD(rootEl);
+    this.hud = new FlightHUD(rootEl, gameState.progress.selectedCrewId);
     this.throttleCtrl.clear();
     this.throttleCtrl.attachSlider(rootEl.querySelector('#desktop-throttle-slider'));
     this.throttleCtrl.attachSlider(rootEl.querySelector('#mobile-throttle-slider'));
@@ -166,6 +169,8 @@ export class GameEngine {
     rootEl.querySelector('#btn-stage')?.addEventListener('click', () => this.handleStageSeparation());
     rootEl.querySelector('#btn-parachute')?.addEventListener('click', () => this.handleParachute());
     rootEl.querySelector('#btn-landing-legs')?.addEventListener('click', () => this.handleLandingLegs());
+    rootEl.querySelector('#btn-sas')?.addEventListener('click', () => this.handleToggleSas());
+    rootEl.querySelector('#btn-warp')?.addEventListener('click', () => this.handleCycleWarp());
     rootEl.querySelector('#btn-shutdown')?.addEventListener('click', () => this.handleEmergencyShutdown());
     rootEl.querySelector('#btn-hud-pause')?.addEventListener('click', () => this.togglePause());
     rootEl.querySelector('#btn-hud-abort')?.addEventListener('click', () => {
@@ -182,6 +187,17 @@ export class GameEngine {
       notify: (msg, type = 'info') => {
         notifications.show(msg, type);
         this.hud?.pushFeed(msg);
+      },
+      comms: (line) => {
+        this.hud?.showComms(line);
+        this.hud?.pushFeed(line);
+      },
+      onEvent: (eventName) => {
+        if (eventName === 'satellite_deployed') {
+          this.environment.spawnDeployedSatellite(this.rocketModel.root.position);
+        } else if (eventName === 'mars_rover_landed') {
+          this.environment.spawnMarsRover(this.rocketModel.root.position);
+        }
       },
       onComplete: (mission, tel, result) => this._finishMission(true, mission, tel, result.summary),
       onFail: (mission, tel, result) => this._finishMission(false, mission, tel, result.reason)
@@ -290,6 +306,36 @@ export class GameEngine {
     }
   }
 
+  handleToggleSas() {
+    if (this.mode !== 'flight') return;
+    const on = this.physics.toggleSas();
+    const dBtn = document.getElementById('btn-sas');
+    const mBtn = document.getElementById('m-btn-sas');
+    if (dBtn) {
+      dBtn.textContent = `SAS: ${on ? 'ON' : 'OFF'} (T)`;
+      dBtn.className = `btn ${on ? 'btn-mint' : ''}`;
+    }
+    if (mBtn) {
+      mBtn.textContent = `SAS ${on ? 'ON' : 'OFF'}`;
+      mBtn.className = `btn ${on ? 'btn-mint' : ''} touch-btn`;
+    }
+    notifications.show(`Stability Assist (SAS) ${on ? 'Enabled' : 'Disabled'}`, 'info', 1600);
+  }
+
+  handleCycleWarp() {
+    if (this.mode !== 'flight') return;
+    const res = this.physics.cycleTimeWarp();
+    const dBtn = document.getElementById('btn-warp');
+    const mBtn = document.getElementById('m-btn-warp');
+    if (dBtn) dBtn.textContent = `Warp: ${res.timeWarp}x`;
+    if (mBtn) mBtn.textContent = `${res.timeWarp}x`;
+    if (res.capped) {
+      notifications.show('Time Warp available above 35 km altitude', 'warn', 2000);
+    } else {
+      notifications.show(`Simulation Time Warp: ${res.timeWarp}x`, 'info', 1500);
+    }
+  }
+
   _clearCountdown() {
     this.countdownActive = false;
     if (this.countdownTimer) {
@@ -363,6 +409,8 @@ export class GameEngine {
       engineIgnited: tel.engineIgnited && tel.stageFuelKg > 0,
       currentStage: tel.currentStage,
       altitude: tel.altitude,
+      speed: tel.speed,
+      bodyId: tel.bodyId,
       shieldTempC: tel.shieldTempC,
       pitchInput: kb.pitch + joy.y,
       yawInput: kb.yaw + joy.x,
@@ -370,6 +418,12 @@ export class GameEngine {
       parachuteDeployed: tel.parachuteDeployed,
       dt
     });
+
+    if (!tel.onPad && (Math.abs(kb.pitch + joy.y) > 0.25 || Math.abs(kb.yaw + joy.x) > 0.25)) {
+      const nosePos = this.rocketModel.root.position.clone().add(new THREE.Vector3(0, 8.5, 0).applyQuaternion(tel.quaternion));
+      const rcsDir = new THREE.Vector3(-(kb.yaw + joy.x), 0, -(kb.pitch + joy.y)).applyQuaternion(tel.quaternion).normalize();
+      this.particles.emitRcsPuff(nosePos, rcsDir);
+    }
 
     if (tel.onPad && tel.bodyId === 'earth') {
       this.particles.emitCryoVent(new THREE.Vector3(-1.2, 7.8, 0));

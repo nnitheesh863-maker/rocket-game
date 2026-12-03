@@ -2,6 +2,7 @@ import { events } from './core/event-manager.js';
 import { saveManager } from './systems/save-manager.js';
 import { createDefaultRocketConfig, calculateRocketSpecs } from './systems/rocket-builder.js';
 import { computeUpgradeModifiers } from './systems/upgrade-manager.js';
+import { getCrewMember } from './systems/crew-roster.js';
 
 class GameStateStore {
   constructor() {
@@ -18,7 +19,15 @@ class GameStateStore {
   }
 
   getUpgradeModifiers() {
-    return computeUpgradeModifiers(this.progress.upgrades);
+    const base = computeUpgradeModifiers(this.progress.upgrades);
+    const crew = getCrewMember(this.progress.selectedCrewId);
+    return {
+      ...base,
+      thrustMultiplier: base.thrustMultiplier + (crew.modifiers.thrustBonus || 0),
+      thermalMultiplier: base.thermalMultiplier + (crew.modifiers.thermalBonus || 0),
+      guidanceMultiplier: base.guidanceMultiplier + (crew.modifiers.guidanceBonus || 0),
+      landingMultiplier: 1 + (crew.modifiers.landingBonus || 0)
+    };
   }
 
   getRocketSpecs() {
